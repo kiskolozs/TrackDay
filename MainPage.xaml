@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+             xmlns:local="clr-namespace:TrackDay"
+             x:Class="TrackDay.MainPage" 
+             x:DataType="local:MainPageViewModel"
+             Title="Főoldal">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="TrackDay" FontSize="26" FontAttributes="Bold" />
+            <Picker Title="Jármű kiválasztása" ItemsSource="{Binding Vehicles}" ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedVehicle}" />
+            <Label Text="{Binding SelectedVehicleText}" FontSize="18" FontAttributes="Bold" />
+            <Label Text="{Binding CurrentSpeed, StringFormat='{0:F0}'}" FontSize="56" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+            <Label Text="km/h" FontSize="16" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Clock}" FontSize="36" HorizontalTextAlignment="Center" />
+            <Label Text="{Binding Status}" HorizontalTextAlignment="Center" />
+            <Button Text="Mérés indítása" Command="{Binding StartMeasurementCommand}" BackgroundColor="#2E7D32" TextColor="White" />
+            <Button Text="Leállítás" Command="{Binding StopMeasurementCommand}" BackgroundColor="#C62828" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+

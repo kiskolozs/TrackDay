@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:TrackDay"
+             x:Class="TrackDay.Views.ResultPage" 
+             x:DataType="local:ResultPageViewModel"
+             Title="Eredmények">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Label Text="Korábbi menetek" FontSize="26" FontAttributes="Bold" />
+        <CollectionView ItemsSource="{Binding Results}">
+            <CollectionView.EmptyView><Label Text="Nincs elmentett eredmény." /></CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Result">
+                    <VerticalStackLayout Padding="8" Spacing="4">
+                        <Grid ColumnDefinitions="72,*" ColumnSpacing="10">
+                            <Image Grid.Column="0" Source="{Binding VehicleImagePath}" HeightRequest="72" WidthRequest="72" Aspect="AspectFit" VerticalOptions="Center" />
+                            <HorizontalStackLayout Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                                <Label Text="{Binding VehicleName}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding VehicleType}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Grid>
+                        <Label Text="{Binding Date, StringFormat='{0:yyyy. MM. dd. HH:mm}'}" />
+                        <Label Text="{Binding DurationSeconds, StringFormat='Időtartam: {0:F2} s'}" />
+                        <Label Text="{Binding MaxSpeedKmh, StringFormat='Max. sebesség: {0:F0} km/h'}" />
+                        <Label Text="{Binding AverageSpeedKmh, StringFormat='Átlagsebesség: {0:F0} km/h'}" />
+                        <Label Text="{Binding ZeroTo50Text}" />
+                        <Label Text="{Binding ZeroTo100Text}" />
+                        <Label Text="{Binding Time100MetersText}" />
+                        <Label Text="{Binding Time400MetersText}" />
+                        <Label Text="{Binding MaxAccelerationG, StringFormat='Gyorsítás: {0:F2} G'}" />
+                        <Label Text="{Binding MaxDecelerationG, StringFormat='Lassítás: {0:F2} G'}" />
+                        <Label Text="{Binding MaxLateralLeftG, StringFormat='Oldalirány balra: {0:F2} G'}" />
+                        <Label Text="{Binding MaxLateralRightG, StringFormat='Oldalirány jobbra: {0:F2} G'}" />
+                        <BoxView HeightRequest="1" />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
+

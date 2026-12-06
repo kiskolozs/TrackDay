@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="TrackDay.Views.VehiclesPage" x:Name="PageRoot" Title="Járművek">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Járműveim" FontSize="26" FontAttributes="Bold" />
+            <Entry Placeholder="Jármű neve" Text="{Binding Name}" />
+            <Picker x:Name="KindPicker" Title="Jármű típusa" SelectedItem="{Binding Kind}" />
+            <Image Source="{Binding ImagePath}" HeightRequest="140" Aspect="AspectFit" />
+            <Button Text="Kép kiválasztása" Command="{Binding PickImageCommand}" BackgroundColor="#EF6C00" TextColor="White" />
+            <Button Text="Fotó készítése" Command="{Binding TakePhotoCommand}" BackgroundColor="#1976D2" TextColor="White" />
+            <Button Text="Mentés" Command="{Binding SaveVehicleCommand}" BackgroundColor="#2E7D32" TextColor="White" />
+            <Label Text="{Binding Status}" />
+            <Label Text="Mentett járművek" FontAttributes="Bold" Margin="0,12,0,0" />
+            <CollectionView ItemsSource="{Binding Vehicles}" SelectionMode="None">
+                <CollectionView.EmptyView><Label Text="Még nincs elmentett jármű." /></CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="8" Spacing="4">
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="12">
+                                <Image Grid.Column="0" Source="{Binding ImagePath}" HeightRequest="100" WidthRequest="100" Aspect="AspectFit" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                    <Label Text="{Binding Name}" FontAttributes="Bold" FontSize="18" />
+                                    <Label Text="{Binding Kind}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <HorizontalStackLayout Spacing="8">
+                                <Button Text="Szerkesztés" Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.EditCommand}" CommandParameter="{Binding .}" BackgroundColor="#1976D2" TextColor="White" />
+                                <Button Text="Törlés" Command="{Binding Source={x:Reference PageRoot}, Path=BindingContext.DeleteCommand}" CommandParameter="{Binding .}" BackgroundColor="#C62828" TextColor="White" />
+                            </HorizontalStackLayout>
+                            <BoxView HeightRequest="1" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+
+
+
